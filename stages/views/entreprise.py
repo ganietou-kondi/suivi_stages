@@ -1,5 +1,7 @@
 from django.shortcuts import get_object_or_404, render
 
+from stages.models.offre import Offre
+
 # Create your views here.
 from ..models.entreprise import Entreprise
 
@@ -14,9 +16,10 @@ def liste_entreprises(request):
 
 
 def detail_entreprise(request, pk):
+    offre = get_object_or_404(Offre, pk=pk)
     entreprise = get_object_or_404(Entreprise, pk=pk) 
     return render(
         request, 
         "stages/detail_entreprise.html", 
-        {"entreprise": entreprise}
+        {"entreprise": entreprise, "offre":offre}
     )

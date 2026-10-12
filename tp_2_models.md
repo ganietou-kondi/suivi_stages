@@ -61,3 +61,23 @@ Oui c'est ce qu'elle voulais
 
 b- Django aurait autorisé la suppression de l'entreprise.
 Et il aurait également supprimé automatiquement les offres liées à cette entreprise, ainsi que les autres objets dépendants selon les relations CASCADE.
+
+
+
+from django.db import connection, reset_queries
+from stages.models import Offre
+reset_queries()
+for offre in Offre.objects.select_related('entreprise').prefetch_related('competences'):
+    offre.entreprise.nom
+    list(offre.competences.all())
+    len(connection.queries)
+
+
+def detail_entreprise(request, pk):
+    offre = get_object_or_404(Offre, pk=pk)
+    entreprise = get_object_or_404(Entreprise, pk=pk) 
+    return render(
+        request, 
+        "stages/detail_entreprise.html", 
+        {"entreprise": entreprise, "offre":offre}
+    )

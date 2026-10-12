@@ -23,9 +23,7 @@
                         <td>{{ entreprise.contact }}</td>
                         <td>{{ entreprise.email }}</td>
                         <td>
-                            {% for offre in offre.entreprise.all %}
-                                <div>{{ offre.titre }}</div>
-                            {% endfor %}
+                            <div>{{ offre.titre }}</div>
                         </td>    
                     </tr>
             </tbody>
