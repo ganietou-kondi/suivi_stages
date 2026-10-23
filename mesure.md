@@ -29,8 +29,8 @@ prefetch_related() fait une requete supplementaire
 ### 5.1
 
 a- NoReverseMatch at /detail_offre/1/
-lors du clique
-noreversmatch car elle signale immédiatement que le nom de route utilisé dans le template est incorrect.
+Au chargement de la page.
+noreversematch car elle signale immédiatement que le nom de route utilisé dans le template est incorrect.
 b-On aurait un 404
 
 ### Restitution 
