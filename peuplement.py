@@ -58,3 +58,19 @@ Stage.objects.create(sujet="Developpement d'une application Django", candidature
 Stage.objects.create(sujet="Mise en place reseau", candidature=candidature3, tuteur_entreprise=tuteur2, enseignant_referent=enseignant2)
 
 
+#from django .contrib.auth.models import User
+
+#ganietou = User.objects.create_user("ganietou", password="toto1234")
+#ganietou.check_password("toto1234")
+
+
+
+# >>> Permission
+# >>> Permission.objects.filter(codename__endswith="candidature")
+# >>> group_etudiant = Group.objects.get(name="etudiants")
+# >>> group_etudiant
+# <Group: etudiants>
+# >>>group_etudiant.user_set.set(User.objects.filter(etudiant__isnull=False))
+
+
+

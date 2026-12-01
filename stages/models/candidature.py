@@ -6,7 +6,7 @@ class Candidature(models.Model):
     statuts = {"Depose": "Depose", "Retenue": "Retenue", "Refuse": "Refuse",}  # noqa: RUF012
 
     statut = models.CharField(max_length=150, choices=statuts)
-    date_depot = models.DateField(auto_now=True)
+    date_depot = models.DateField()
 
 
     etudiant = models.ForeignKey(
@@ -22,7 +22,9 @@ class Candidature(models.Model):
         related_name="candidatures"
     )
 
-  
+
+    def __str__(self):
+        return [self.statut, self.date_depot]  # noqa: PLE0307
 
 
     class Meta:

@@ -1,0 +1,26 @@
+{% extends "stages/base.html" %}
+{% block titre %} {{entreprise.nom }} - publication d'une offre {% endblock %}
+{% block contenu %}
+<h1>Nouvelle offre</h1>
+
+<form method="post">
+    {% csrf_token %}
+    {{ form }}
+    <button>Publier</button>
+</form>   
+{%endblock contenu%}
+
+
+
+{% comment %} 
+
+from django import forms
+class OffreSimple(forms.Form):
+    titre = forms.CharField(max_length=150)
+    nb_places = forms.IntegerField(min_value=1)
+    date_debut = forms.DateField()
+
+form = OffreSimple(data={"titre": "", "nb_places": "trois", "date_debut": "2027-10-17"})    
+form.cleaned_data()
+form.is_valid()
+form.errors {% endcomment %}

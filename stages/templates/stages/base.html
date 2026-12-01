@@ -8,6 +8,17 @@
 <body>
     
     <nav><a href="{% url 'stages:liste_offres' %}">Offre</a></nav>
+
+    {%if user.is_authenticated %}
+        <form action="{% url 'logout'%}" method="POST">
+            {% csrf_token %}
+            <h2> {{ user.username }} </h2>  <button> Deconnexion </button>
+        </form>
+    {% else %}
+        <a href="{% url 'login' %}">Connexion</a>
+    {% endif %}     
+    
+    
     <main>{% block contenu %}{% endblock %}</main>
 
 </body>

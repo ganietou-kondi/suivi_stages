@@ -23,3 +23,9 @@ def detail_entreprise(request, pk):
         "stages/detail_entreprise.html", 
         {"entreprise": entreprise, "offre":offre}
     )
+
+
+
+
+
+
