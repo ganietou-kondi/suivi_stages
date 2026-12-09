@@ -29,11 +29,13 @@
                 </a>
             </p>
 
-            <div style="margin-top: 30px;">
-                <a href="{% url 'stages:candidature_offre' offre.pk 1 %}" >
-                    Candidater a une offre
-                </a>
-            </div><br/>
+            {% if perms.stages.add_candidature %}
+                <div style="margin-top: 30px;">
+                    <a href="{% url 'stages:candidature_offre' offre.pk  %}" >
+                        Candidater a une offre
+                    </a>
+                </div><br/>
+            {%endif%}
 
             <div>
                 Candidatures:

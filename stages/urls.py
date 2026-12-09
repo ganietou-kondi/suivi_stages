@@ -11,7 +11,7 @@ urlpatterns = [
 
     path("offres/publier/<int:entreprise_id>", views.publier_offre, name="publier_offre"),
 
-    path("offre/<int:offre_id>/<int:etudiant_id>/candidater", views.candidature, name="candidature_offre"),
+    path("offre/<int:offre_id>/candidater", views.candidature, name="candidature_offre"),
 
     path("candidature/<int:candidature_id>/", views.changer_status_candidature, name="changer_statut" ),
     

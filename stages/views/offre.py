@@ -1,3 +1,4 @@
+from django.contrib.auth.decorators import login_required
 from django.http import HttpRequest, HttpResponse
 from django.shortcuts import get_object_or_404, redirect, render
 
@@ -30,8 +31,12 @@ def detail_offre(request, pk):
     )
 
 
+@login_required
 def publier_offre(request: HttpRequest, entreprise_id: int) -> HttpResponse:
-    entreprise = get_object_or_404(Entreprise, pk=entreprise_id)
+    user = request.user
+    entreprise = get_object_or_404(
+        Entreprise, pk=entreprise_id, tuteurs_entreprise__user=user
+    )
 
     if request.method == "POST":
         form = OffreForm(request.POST)
