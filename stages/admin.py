@@ -1,5 +1,7 @@
 from django.contrib import admin
 
+from stages.models.convention import Convention
+
 from .models.candidature import Candidature
 from .models.competence import Competence
 from .models.enseignant_referent import EnseignantReferent
@@ -55,6 +57,10 @@ class Tuteur_entrepriseAdmin(admin.ModelAdmin):
     list_display = ["nom", "prenom", "entreprise"]  # noqa: RUF012
     search_fields = ["nom", "entreprise"]  # noqa: RUF012
 
+@admin.register(Convention)
+class ConventionAdmin(admin.ModelAdmin):
+    list_display = ["numero", "date_signature"]  # noqa: RUF012
+    search_fields = ["numero", "date_signature"]  # noqa: RUF012
 
 
 

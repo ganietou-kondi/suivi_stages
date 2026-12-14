@@ -1,14 +1,15 @@
-
-
 import datetime
 
 import pytest
 from django.contrib.auth.models import Group, Permission, User
 
+from stages.models.candidature import Candidature
 from stages.models.competence import Competence
+from stages.models.enseignant_referent import EnseignantReferent
 from stages.models.entreprise import Entreprise
 from stages.models.etudiant import Etudiant
 from stages.models.offre import Offre
+from stages.models.stage import Stage
 from stages.models.tuteur_entreprise import TuteurEntreprise
 
 
@@ -118,5 +119,137 @@ def tuteur_concurrent(db):
 
     tuteur_concurrent.save()
     return tuteur_concurrent
+
+
+@pytest.fixture
+def candidature0(db, offre, etudiants):
+    candidature = Candidature(
+        etudiant=etudiants[0], 
+        offre=offre, 
+        date_depot="2026-04-01", 
+        statut="Retenue"
+    )
+    candidature.save()
+    return candidature
+
+
+@pytest.fixture
+def offre1(entreprise):
+    return Offre.objects.create(
+        titre="Developpeur web Django2",
+        description="Deuxieme offre",
+        date_debut="2026-06-01",
+        date_fin="2026-08-31",
+        nb_places=1,
+        entreprise=entreprise,
+    )
+
+
+@pytest.fixture
+def candidature1(db, offre1, etudiants):
+    candidature = Candidature(
+        etudiant=etudiants[0], 
+        offre=offre1, 
+        date_depot="2026-04-01", 
+        statut="Retenue"
+    )
+    candidature.save()
+    return candidature
+
+
+
+
+@pytest.fixture
+def enseignant0(db):
+    enseignant = EnseignantReferent(
+        user = User.objects.create_user(username="super enseignant"),
+        nom="Pierre", 
+        prenom="Jean", 
+        sexe="H", 
+        date_naissance=datetime.date(1980, 3, 15), 
+        email="pierre.amouzou@example.com")
+
+    enseignant.save()
+    return enseignant 
+
+
+@pytest.fixture
+def enseignant1(db):
+    enseignant = EnseignantReferent(
+        user = User.objects.create_user(username="super enseignant1"),
+        nom="Pierre1", 
+        prenom="Jean1", 
+        sexe="H", 
+        date_naissance=datetime.date(1980, 3, 15), 
+        email="pierre.amouzou@example.com")
+
+    enseignant.save()
+    return enseignant 
+
+
+
+
+@pytest.fixture
+def stage0(db, candidature0, tuteur, enseignant0):
+    stage0 = Stage(
+        sujet="Developpement d'une application Django", 
+        candidature=candidature0, 
+        tuteur_entreprise=tuteur, 
+        enseignant_referent=enseignant0
+    )
+
+    stage0.save()
+    return stage0
+
+
+
+
+@pytest.fixture
+def stage1(db, candidature1, tuteur, enseignant1):
+    stage1 = Stage(
+        sujet="Developpement d'une application Django", 
+        candidature=candidature1, 
+        tuteur_entreprise=tuteur, 
+        enseignant_referent=enseignant1
+    )
+
+    stage1.save()
+    return stage1
+
+
+@pytest.fixture
+def offres(db, entreprise):
+    return [
+        Offre.objects.create(
+            titre=f"Offre {n}",
+            description="Offre de test",
+            date_debut="2026-06-01",
+            date_fin="2026-08-31",
+            nb_places=1,
+            entreprise=entreprise,
+        )
+        for n in range(1, 6)
+    ]
+
+
+@pytest.fixture
+def stages(db, offres, tuteur, enseignant0, etudiants):
+    stages = []
+    for n, offre in enumerate(offres, start=1):
+        candidature = Candidature.objects.create(
+            etudiant=etudiants[0],
+            offre=offre,
+            date_depot="2026-04-01",
+            statut="Retenue",
+        )
+        stages.append(
+            Stage.objects.create(
+                sujet=f"Stage {n}",
+                candidature=candidature,
+                tuteur_entreprise=tuteur,
+                enseignant_referent=enseignant0,
+            )
+        )
+    return stages
 
 
